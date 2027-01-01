@@ -1,0 +1,76 @@
+# How VedaVMS writes Sanskrit in Baraha: a table for Shlesha, to be loaded at run time.
+# Their own account of the signs is in three papers. "Document Conventions", 2019, is https://vedavms.in/conventions.pdf. From them:
+# - the article "Basics of Veda Swaras", https://vedavms.in/docs/articles/01Basics%20of%20Veda%20Swaras.pdf, explains the printed marks: a stroke below
+#   for anudātta, a stroke above for svarita, two above for dīrgha svarita, nothing for udātta. The typed keys are q, # and $;
+# - the vowels, lRU among them, are listed in "Sanskrit Letters", https://vedavms.in/docs/articles/00Sanskrit%20Letters.pdf;
+# - a dot marks svarabhakti before ś, ṣ, s, h and r, and a pause after n before v, y and h. It is left standing, as in their print;
+# - (gm) and (gg) are two signs. In the text (gg) stands before a conjunct, (gm) before a single consonant. Shlesha has a token for neither,
+#   so both become candrabindu here.
+metadata:
+  name: "baraha-vedavms"
+  script_type: "roman"
+  has_implicit_a: false
+  description: "Baraha as VedaVMS writes it, with Vedic accents"
+
+target: "alphabet_tokens"
+
+mappings:
+  vowels:
+    VowelA: "a"
+    VowelAa: ["A", "aa"]
+    VowelI: "i"
+    VowelIi: "I"
+    VowelU: "u"
+    VowelUu: "U"
+    VowelR: "Ru"
+    VowelRr: "RU"
+    VowelL: "lRu"
+    VowelLl: "lRU"
+    VowelEe: ["E", "e"]
+    VowelAi: "ai"
+    VowelOo: ["O", "o"]
+    VowelAu: ["au", "ou"]
+  consonants:
+    ConsonantK: "k"
+    ConsonantKh: ["K", "kh"]
+    ConsonantG: "g"
+    ConsonantGh: ["G", "gh"]
+    ConsonantNg: "~g"
+    ConsonantC: "c"
+    ConsonantCh: ["C", "ch"]
+    ConsonantJ: "j"
+    ConsonantJh: ["J", "jh"]
+    ConsonantNy: "~j"
+    ConsonantT: "T"
+    ConsonantTh: "Th"
+    ConsonantD: "D"
+    ConsonantDh: "Dh"
+    ConsonantN: "N"
+    ConsonantTt: "t"
+    ConsonantTth: "th"
+    ConsonantDd: ["d", "d^"]
+    ConsonantDdh: "dh"
+    ConsonantNn: "n"
+    ConsonantP: "p"
+    ConsonantPh: ["P", "ph"]
+    ConsonantB: "b"
+    ConsonantBh: ["B", "bh"]
+    ConsonantM: "m"
+    ConsonantY: "y"
+    ConsonantR: "r"
+    ConsonantL: "l"
+    ConsonantV: ["v", "w", "v^"]
+    ConsonantLl: "L"
+    ConsonantSh: "S"
+    ConsonantSs: ["Sh", "sh"]
+    ConsonantS: "s"
+    ConsonantH: ["h", "h^"]
+  marks:
+    MarkAnusvara: "M"
+    MarkVisarga: "H"
+    MarkCandrabindu: ["~M", "(gm)", "(gg)"]
+    MarkAvagraha: "&"
+  vedic:
+    MarkLineBelow: "q"
+    MarkVerticalLineAbove: "#"
+    MarkDoubleVerticalAbove: "$"

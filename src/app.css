@@ -1,0 +1,62 @@
+@import '@fontsource/tiro-devanagari-sanskrit/400.css';
+@import '@fontsource/noto-serif-telugu/400.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/gentium-book-plus/400.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import './lib/brush.css';
+
+/* Tiro's visarga at U+E903: a stroke that follows a visarga stands under the syllable */
+@font-face { font-family: visarga; src: url(/fonts/visarga.woff2) format('woff2'); unicode-range: U+E903; }
+
+:root { --paper: #f6f4ef; --ink: #25221d; --faint: #686155; --fire: #b8481a; --veil: #e9e4d9; --english: 'Alegreya Sans', sans-serif; --pad: 40px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--english); -webkit-font-smoothing: antialiased; }
+.sa { font-family: 'Tiro Devanagari Sanskrit', visarga, 'Noto Sans Devanagari', serif; line-height: 1.8; }
+.z1 .sa { font-family: 'Gentium Book Plus', Georgia, serif; line-height: 1.7; }
+.z2 .sa { font-family: 'Noto Serif Telugu', 'Noto Sans Devanagari', serif; }
+.en { font-family: var(--english); }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: default; }
+button:disabled:has(svg) { opacity: .3; }
+@media (hover: hover) { a:hover, button:not(:disabled):hover { color: var(--fire); } }
+:focus-visible { outline: 2px solid var(--fire); outline-offset: 3px; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, p { margin: 0; font-weight: 400; }
+.mu { color: var(--faint); }
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wrap { display: flex; flex-wrap: wrap; }
+
+/* an icon, a word, a number: things to press */
+.i { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.b { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--faint); }
+.b.on, .i.u.on { color: var(--ink); background: var(--stroke) 50% calc(100% - 2px) / 100% 7px no-repeat; }
+.i.u { color: var(--faint); }
+.n { min-width: 44px; min-height: 44px; padding: 0 6px; text-align: center; color: var(--faint); font-size: 18px; }
+.n.on { color: var(--ink); background: var(--enso) 50% / 42px no-repeat; }
+.n.wide.on { background: var(--stroke) 50% calc(100% - 2px) / 100% 7px no-repeat; }
+.ln { display: block; flex: none; height: 6px; background: var(--line) 0 50% / 100% 100% no-repeat; }
+input { border: 0; border-radius: 0; width: 100%; min-height: 48px; padding: 0; color: var(--ink); font: inherit; background: var(--line) 0 100% / 100% 6px no-repeat; outline-offset: 4px; }
+input::placeholder { color: var(--faint); opacity: 1; }
+
+/* what a thing is, on the hover */
+[data-tip] { position: relative; }
+@media (hover: hover) {
+  [data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 9; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 4px 10px; background: var(--ink); color: var(--paper); font: 400 15px/1.35 var(--english); white-space: nowrap; pointer-events: none; }
+}
+[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; z-index: 9; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 4px 10px; background: var(--ink); color: var(--paper); font: 400 15px/1.35 var(--english); white-space: nowrap; pointer-events: none; }
+header [data-tip]::after, .dn[data-tip]::after { bottom: auto !important; top: calc(100% + 2px); }
+.lt[data-tip]::after { left: auto !important; right: 0; transform: none !important; }
+.rt[data-tip]::after { left: 0 !important; transform: none !important; }
+
+main, .side { min-width: 0; }
+.page { padding: 26px var(--pad) 56px; }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
+@media (max-width: 860px) {
+  :root { --pad: 16px; }
+  .page { padding-top: 10px; padding-bottom: 32px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { .ln { transition: width .2s; } }

@@ -1,0 +1,38 @@
+// The change of script, tried on every text whose source types it in a way of its own, and on signs known beforehand. Run: npm test
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import * as S from 'shlesha';
+import { scripts, cells } from '../src/lib/script.js';
+S.initSync({ module: fs.readFileSync(createRequire(import.meta.url).resolve('shlesha/shlesha_bg.wasm')) });
+const w = new S.WasmShlesha();
+w.loadSchemaFromString(fs.readFileSync('static/data/scripts/baraha-vedavms.yaml', 'utf8'), 'baraha-vedavms');
+const { source, to } = scripts((a, b, c) => w.transliterate(a, b, c));
+let bad = 0;
+const is = (got, want) => { if (got !== want) { bad++; console.log('WRONG', JSON.stringify(got), 'for', JSON.stringify(want)); } };
+is(source('iqShE tvOqrjE tvA$', 'baraha-vedavms'), 'इ॒षे त्वो॒र्जे त्वा᳚');
+is(source('pratyu#ShTaq(gm)q rakShaqH', 'baraha-vedavms'), 'प्रत्यु॑ष्ट॒ꣳ॒ रक्षः॒');
+is(to('इ॒षे', 1), 'i̱ṣe');
+is(to('agnim īḷe', 0), 'अग्निम् ईळे');
+is(to('न\ua8e2ः', 0), 'नः\ua8e2');
+is(to('praüga', 0), 'प्रउग');
+is(to('saṃhitā', 0), 'संहिता');
+is(to('saṃhitā', 2), 'సంహితా');
+is(to('अ॒ग्निम्', 0), 'अ॒ग्निम्');
+is(cells('प्रत्यु॑ष्ट॒म्').map((c) => c.t).join('·'), 'प्र·त्यु॑·ष्ट॒म्');
+if (process.argv[2]) { let n = 0; const P = JSON.parse(fs.readFileSync(process.argv[2])); for (const [a, b] of P) { const g = source(a, 'baraha-vedavms').replace(/\s+/g, ' ').trim(); const q = (x) => x.replace(/\|/g,'।').replace(/।।/g,'॥'); if (g !== q(b)) { if (n++ < 12) { const u=q(b); let i = 0; while (g[i] === u[i]) i++; console.log(JSON.stringify(g.slice(Math.max(0, i - 12), i + 25)), '|', JSON.stringify(u.slice(Math.max(0, i - 12), i + 25)),'|',a.length); } } } console.log(n, 'of', P.length, 'differ'); }
+// nothing typed is left unread, and the syllables of a word are the whole word
+const ix = JSON.parse(fs.readFileSync('static/data/index.json', 'utf8')), left = {};
+let n = 0;
+for (const v of ix.vedas) for (const s of v.shakhas) for (const k of s.works) {
+  const c = JSON.parse(fs.readFileSync(`static/data/${k.id}/contents.json`, 'utf8'));
+  for (let i = 0; i < c.starts.length; i++) for (const p of JSON.parse(fs.readFileSync(`static/data/${k.id}/p/${i}.json`, 'utf8'))) for (const l of Object.values(p.l)) {
+    if (!l.text) continue;
+    const from = c.editions[l.edition].script, t = source(l.text, from);
+    n++;
+    for (const x of t.split(/\s+/).slice(0, 40)) if (cells(x).map((q) => q.t).join('') !== x) { bad++; console.log('CELLS', x); }
+    if (from === 'baraha-vedavms') for (const m of t.match(/[A-Za-z~#$&^]+/g) ?? []) left[m] = (left[m] ?? 0) + 1;
+    if (from === 'devanagari' && n % 40 === 0) { const r = to(t, 1).match(/[\u0904-\u0939\u093e-\u094d]/g); if (r) { left['roman ' + r[0]] = (left['roman ' + r[0]] ?? 0) + 1; } const q = to(t, 2).match(/[\u0904-\u0939\u093e-\u094d]/g); if (q) left['telugu ' + q[0]] = (left['telugu ' + q[0]] ?? 0) + 1; }
+  }
+}
+console.log(n, 'texts; left unread:', Object.entries(left).sort((a, b) => b[1] - a[1]).slice(0, 30));
+process.exit(bad ? 1 : 0);
