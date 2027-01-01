@@ -5,7 +5,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 export default {
   preprocess: vitePreprocess(),
   kit: {
-    // Every page is one shell, and the texts are files. How they are served is in wrangler.jsonc.
-    adapter: adapter()
+    // Every page is one shell, and the texts are files: Cloudflare serves both by itself, and only /api/* runs code.
+    // These two are for Cloudflare Pages. A Worker reads the same from wrangler.jsonc.
+    adapter: adapter({ routes: { include: ['/api/*'], exclude: [] }, fallback: 'spa' })
   }
 };
