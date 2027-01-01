@@ -16,11 +16,28 @@ const sam = (/** @type {string} */ x) => x.replace(/[\ua8e0-\ua8f1]/g, (c) => SU
 
 /** Roman as it is printed: a stroke above for the svarita, a stroke below for the anudātta. @param {string} s */
 function roman(s) {
-  let x = s.normalize('NFD').replace(/([aeiourl\u0304\u0325\u0323\u0331]+)\u0301/g, '$1\u030d').replace(/\u030d\u0300/g, '\u030e');
+  let x = s.normalize('NFD').replace(/([aeiourl\u0304\u0306\u0325\u0323\u0331]+)\u0301/g, '$1\u030d').replace(/\u030d\u0300/g, '\u030e');
   x = x.replace(/ꣳ([\u0331\u030d\u030e\u0301]*)/g, (_, a) => '\u0001' + a.replace('\u0301', '\u030d'));
   x = x.replace(/([aeiourl][\u0300-\u036f]*)\u0001([\u0331\u030d\u030e]*)/g, (_, v, a) => v + [...a].filter((c) => !v.includes(c)).join('') + 'm\u0310').replace(/\u0001/g, 'm\u0310');
   return x.normalize('NFC').replace(/।/g, '|').replace(/॥/g, '||').replace(/'/g, '’');
 }
+
+/**
+ * Letters for which shlesha has no roman, and prints a code: those with a dot, which the gānas use, and the short e and o.
+ * Each keeps a mark of its own, a dot above or a breve, so that none is taken for the plain letter.
+ * @type {Record<string, string>}
+ */
+const WANTING = {
+  ConsonantQa: 'k\u0307', ConsonantKha: 'kh\u0307', ConsonantGha: 'g\u0307', ConsonantZa: 'j\u0307', ConsonantRra: 'ḍ\u0307', ConsonantRrha: 'ḍh\u0307', ConsonantFa: 'ph\u0307', ConsonantYa: 'y\u0307',
+  VowelE: 'e\u0306', VowelO: 'o\u0306'
+};
+/** Letters that shlesha leaves in devanāgarī, as if they were no letters. A sign of private use stands for each on the way; the vowel after it is written as a vowel alone. @type {Record<string, string>} */
+const ALONE = { ऩ: '\ue7f0', ऱ: '\ue7f1', ऴ: '\ue7f2', 'ॅ': '\ue7f3', ऍ: '\ue7f3', 'ॉ': '\ue7f4', ऑ: '\ue7f4' };
+const ROMAN = ['n\u0324', 'r\u0324', 'l\u0324', 'e\u0302', 'o\u0302'];
+/** @type {Record<string, string>} */
+const VOWEL = { '': 'अ', 'ा': 'आ', 'ि': 'इ', 'ी': 'ई', 'ु': 'उ', 'ू': 'ऊ', 'ृ': 'ऋ', 'े': 'ए', 'ै': 'ऐ', 'ो': 'ओ', 'ौ': 'औ', '्': '' };
+const alone = (/** @type {string} */ s) => s.replace(/([ऩऱऴ])([ािीुूृेैोौ्]?)(?![ॅॉ])/g, (_, c, v) => ALONE[c] + VOWEL[v]).replace(/([क-ह]\u093c?)?([ॅॉ])/g, (_, c, v) => (c ? c + '्' : '') + ALONE[v]).replace(/[ऍऑ]/g, (c) => ALONE[c]);
+const letters = (/** @type {string} */ x) => x.replace(/\[((?:Consonant|Vowel)[A-Z]\w*)\]/g, (m, k) => WANTING[k] ?? m).replace(/[\ue7f0-\ue7f4]/g, (c) => ROMAN[c.charCodeAt(0) - 0xe7f0]);
 
 /** Devanāgarī as the font needs it: a stroke that follows a visarga stands under the syllable. @param {string} s */
 const deva = (s) => s.replace(new RegExp(`ः([${ACCENT}\ua8e0-\ua8f1]+)`, 'g'), '$1\ue903').replace(new RegExp(` (?=[${ACCENT}])`, 'g'), '\u00a0');
@@ -50,7 +67,7 @@ export function scripts(shlesha) {
       const u = s.replace(/ᳪ/g, 'ꣳ');
       if (z === 0) return tail(deva(s));
       if (z === 2) return tail(sam(shlesha(u, 'devanagari', 'telugu')));
-      return sam(roman(shlesha(u.replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966)), 'devanagari', 'iast')).replace(/ꣲ/g, 'm̐'));
+      return sam(roman(letters(shlesha(alone(u).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966)), 'devanagari', 'iast'))).replace(/ꣲ/g, 'm̐'));
     }
     if (/[A-Z]/.test(s) || english(s)) return s;
     if (z === 1) return s;

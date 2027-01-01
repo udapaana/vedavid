@@ -14,6 +14,9 @@ is(source('pratyu#ShTaq(gm)q rakShaqH', 'baraha-vedavms'), 'प्रत्य�
 is(to('इ॒षे', 1), 'i̱ṣe');
 is(to('agnim īḷe', 0), 'अग्निम् ईळे');
 is(to('न\ua8e2ः', 0), 'नः\ua8e2');
+is(to('ख़ जय़या', 1), 'kh\u0307a jaẏayā'.normalize('NFC'));
+is(to('ऱि॒ ऩ् मॉ', 1), 'r\u0324i\u0331 n\u0324 mô');
+is(to('सॊमा॑', 1), 'sŏmā\u030d');
 is(to('praüga', 0), 'प्रउग');
 is(to('saṃhitā', 0), 'संहिता');
 is(to('saṃhitā', 2), 'సంహితా');
@@ -34,5 +37,10 @@ for (const v of ix.vedas) for (const s of v.shakhas) for (const k of s.works) {
     if (from === 'devanagari' && n % 40 === 0) { const r = to(t, 1).match(/[\u0904-\u0939\u093e-\u094d]/g); if (r) { left['roman ' + r[0]] = (left['roman ' + r[0]] ?? 0) + 1; } const q = to(t, 2).match(/[\u0904-\u0939\u093e-\u094d]/g); if (q) left['telugu ' + q[0]] = (left['telugu ' + q[0]] ?? 0) + 1; }
   }
 }
+// and no letter is without its roman: every cluster of devanāgarī that stands in the data, in the text, the other copies or the commentaries. (ऄ and ऺ, which stand thrice in all, have none and stay as typed.)
+const clusters = new Set();
+for (const f of fs.readdirSync('static/data', { recursive: true })) if (/\/\d+\.json$/.test(f)) for (const m of fs.readFileSync(`static/data/${f}`, 'utf8').match(/[\u0900-\u0963\u0970-\u097f]+/g) ?? []) for (const c of m.match(/[\u0904-\u0939\u0958-\u0961\u0972-\u097f]\u093c?[\u093a-\u094f\u0951\u0952\u0955-\u0957\u0962\u0963]*/g) ?? []) clusters.add(c);
+for (const c of clusters) { const r = to(c, 1); if (/\[[A-Z]|[\u0905-\u0939\u093c\u093e-\u094d]/.test(r)) { bad++; console.log('NO ROMAN', c, r); } }
+console.log(clusters.size, 'clusters');
 console.log(n, 'texts; left unread:', Object.entries(left).sort((a, b) => b[1] - a[1]).slice(0, 30));
 process.exit(bad ? 1 : 0);
