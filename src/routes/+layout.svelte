@@ -9,14 +9,31 @@
   const loading = ready();
   let open = $state(false);
   const path = $derived(page.url.pathname);
-  const at = $derived(/^\/(texts|read|bhashya)/.test(path) ? 'texts' : /^\/review/.test(path) ? 'review' : /^\/(invite|arrive)/.test(path) ? '' : 'find');
+  const at = $derived(/^\/(texts|read|bhashya)/.test(path) ? 'texts' : /^\/review/.test(path) ? 'review' : /^\/(invite|arrive)/.test(path) ? '' : /^\/kept/.test(path) ? 'kept' : 'find');
+
+  // where there is no hover, a long press says what a thing is, and does nothing else
+  let name = $state<{ s: string; x: number; y: number; below: boolean }>(), wait = 0, held = false, px = 0, py = 0;
+  const still = () => { clearTimeout(wait); name = undefined; };
+  function press(e: PointerEvent) {
+    still(); held = false;
+    if (e.pointerType === 'mouse') return;
+    const el = (e.target as Element).closest?.<HTMLElement>('[data-tip]'); if (!el) return;
+    px = e.clientX; py = e.clientY;
+    wait = window.setTimeout(() => { const r = el.getBoundingClientRect(); held = true; name = { s: el.dataset.tip!, x: r.left + r.width / 2, y: r.top < 70 ? r.bottom + 8 : r.top - 8, below: r.top < 70 }; }, 420);
+  }
+  const moved = (e: PointerEvent) => { if (wait && Math.hypot(e.clientX - px, e.clientY - py) > 10) still(); };
+  const swallow = (e: MouseEvent) => { if (held) { e.preventDefault(); e.stopPropagation(); held = false; } };
+  const menu = (e: MouseEvent) => { if (held) e.preventDefault(); };
+  /** Kept whole within the window. */
+  function fit(el: HTMLElement) { const r = el.getBoundingClientRect(), w = document.documentElement.clientWidth; el.style.marginLeft = `${Math.max(0, 8 - r.left) - Math.max(0, r.right - w + 8)}px`; }
+
   const SCRIPTS = [['अ', 'devanāgarī'], ['a', 'roman'], ['అ', 'telugu']] as const;
-  const NAV = $derived([['find', '/', 'find', 'find and come back'], ['texts', '/texts', 'texts', 'the texts'], ['review', `/review${me.last}`, 'brush', 'read and correct']] as const);
+  const NAV = $derived([['find', '/', 'find', 'find a section'], ['kept', '/kept', 'keep', 'what you keep, and know by heart'], ['texts', '/texts', 'texts', 'the texts'], ['review', `/review${me.last}`, 'brush', 'read and correct']] as const);
 </script>
 
 <svelte:head><title>vedavid</title></svelte:head>
 
-<svelte:window onkeydown={(e) => { if (e.key === 'Escape') open = false; }} onclick={(e) => { if (open && !(e.target as Element).closest('.scripts')) open = false; }} />
+<svelte:window onpointerdowncapture={press} onpointermove={moved} onpointerup={still} onpointercancel={still} onclickcapture={swallow} oncontextmenu={menu} onkeydown={(e) => { if (e.key === 'Escape') open = false; }} onclick={(e) => { if (open && !(e.target as Element).closest('.scripts')) open = false; }} />
 
 <div class="z{me.z}">
   {#await loading}
@@ -48,7 +65,11 @@
   {/await}
 </div>
 
+{#if name}{#key name}<p class="name" class:below={name.below} style:left="{name.x}px" style:top="{name.y}px" {@attach fit}>{name.s}</p>{/key}{/if}
+
 <style>
+  .name { position: fixed; z-index: 20; transform: translate(-50%, -100%); padding: 5px 12px; background: var(--ink); color: var(--paper); font-size: 16px; line-height: 1.35; white-space: nowrap; pointer-events: none; }
+  .name.below { transform: translate(-50%, 0); }
   header { position: relative; min-height: 70px; padding: 14px 36px 0 40px; }
   .home { font-size: 27px; line-height: 1.5; }
   nav { gap: 10px; }

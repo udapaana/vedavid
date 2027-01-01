@@ -14,7 +14,7 @@
   let narrow = $state(matchMedia('(max-width: 860px)').matches);
   $effect(() => { const m = matchMedia('(max-width: 860px)'), f = () => (narrow = m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); });
   const LIMIT = $derived(narrow ? 12 : 24);
-  let q = $state(''), only = $state<'' | 'keep' | 'heart'>(''), short = $state(false), sheet = $state(0);
+  let q = $state(''), short = $state(false), sheet = $state(0);
 
   const shakha = $derived(index.vedas.flatMap((v) => v.shakhas).find((s) => me.find.work.startsWith(s.id + '/')) ?? index.vedas[0].shakhas[0]);
   const row = $derived(shakha.works.find((w) => w.id === me.find.work) ?? shakha.works[0]);
@@ -45,9 +45,8 @@
   const plain = (x: string) => roman(x).normalize('NFD').replace(/[\u0300-\u036f\s’'.-]/g, '').toLowerCase();
   const say = (x?: [string, string]) => (x?.[0] && ours ? source(x[0], ours.editions[x[1]].script) : '');
   const list = $derived.by(() => {
-    const wide = q.trim() || only;
+    const wide = q.trim();
     let all = wide && s && ours ? sections(s, ours.n) : walk.list;
-    if (only) all = all.filter((e) => me[only as 'keep'][mark(row.id, me.find.by, e.path)]);
     const w = plain(q.trim());
     if (w) all = all.filter((e) => plain(say(e.node.o)).includes(w) || e.path.join('.') === q.trim());
     return short ? [...all].sort((a, b) => a.node.c - b.node.c) : all;
@@ -57,10 +56,10 @@
   const leaf = $derived(s ? (s.divisions[cut[0]?.node.d] ?? '') : '');
   const page = $derived(LEARNT.includes(row.group) ? 'learn' : 'read');
   const go = (o: Partial<typeof me.find>) => { Object.assign(me.find, o); sheet = 0; };
-  const number = (e: Section) => (q.trim() || only ? e.path.join('.') : e.node.d ? (e.node.name ?? e.node.n) : '');
+  const number = (e: Section) => (q.trim() ? e.path.join('.') : e.node.d ? (e.node.name ?? e.node.n) : '');
 </script>
 
-<Where {index} shakha={shakha.id} pick={(id) => { const k = index.vedas.flatMap((v) => v.shakhas).find((x) => x.id === id)!; q = ''; only = ''; go({ work: k.works[0].id, by: '', at: [] }); }} />
+<Where {index} shakha={shakha.id} pick={(id) => { const k = index.vedas.flatMap((v) => v.shakhas).find((x) => x.id === id)!; q = ''; go({ work: k.works[0].id, by: '', at: [] }); }} />
 <main class="page">
   <div class="top">
     <div class="wrap works" role="group" aria-label="text">
@@ -69,8 +68,6 @@
     <div class="row tools">
       <label class="row"><Icon name="find" size={22} /><input class="sa" aria-label="find by opening words" bind:value={q} oninput={() => (sheet = 0)} placeholder={say(ours && (sections(s!, ours.n)[0]?.node.o)).split(' ').slice(0, 2).join(' ') && t(say(sections(s!, ours!.n)[0].node.o).split(' ').slice(0, 2).join(' '))} /></label>
       <span class="row">
-        <button class="i" class:on={only === 'keep'} aria-pressed={only === 'keep'} data-tip="kept" aria-label="kept" onclick={() => { only = only === 'keep' ? '' : 'keep'; sheet = 0; }}><Icon name="keep" /></button>
-        <button class="i" class:on={only === 'heart'} aria-pressed={only === 'heart'} data-tip="by heart" aria-label="by heart" onclick={() => { only = only === 'heart' ? '' : 'heart'; sheet = 0; }}><Icon name="heart" /></button>
         <button class="i u lt" class:on={short} aria-pressed={short} data-tip="shortest first" aria-label="shortest first" onclick={() => (short = !short)}><Icon name="order" /></button>
       </span>
     </div>
@@ -85,7 +82,7 @@
             {#each ours.schemes as x}<button class="b" class:on={x === s} aria-pressed={x === s} onclick={() => go({ by: x.k, at: [] })}><span class="sa">{Object.values(x.divisions).filter(Boolean).slice(0, x.k ? 3 : 2).map(t).join(' · ')}</span></button>{/each}
           </div>
         {/if}
-        <Levels levels={walk.levels} pick={(d, k) => { q = ''; only = ''; go({ at: [...walk.levels.slice(0, d).map((l) => l.on), k] }); }} />
+        <Levels levels={walk.levels} pick={(d, k) => { q = ''; go({ at: [...walk.levels.slice(0, d).map((l) => l.on), k] }); }} />
       </section>
       <section aria-label="sections">
         <div class="between" style="min-height: 44px">

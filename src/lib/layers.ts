@@ -1,4 +1,6 @@
 import { entries } from './data';
+import { words, type Cell } from './pieces';
+import { source } from './tongue.svelte';
 import type { Contents, Meta, Passage } from './types';
 import type { Here } from './here';
 
@@ -31,4 +33,28 @@ export async function units(h: Here, tab: Tab): Promise<Unit[]> {
   // an edition that is divided no finer than the section has the whole of it in one piece, a line to a verse
   const whole = h.way.toReversed().map((n) => n.id && got[n.id]).find(Boolean);
   return whole ? whole.flatMap((r) => split(r.text ?? '')).map((l, i) => ({ label: String(i + 1), lines: [l], script: e.script, state: 'accented' })) : [];
+}
+
+export interface Line { ws: Cell[][]; aside?: boolean; starts?: boolean; of?: Unit }
+/** Units as lines of words; `starts` is the line with which a unit's own words begin. */
+export const lines = (us: Unit[]): Line[] => us.flatMap((u) => {
+  const own = u.lines.length || !u.meta ? u.lines : [{ t: '' }], first = Math.max(0, own.findIndex((l) => !('aside' in l && l.aside)));
+  return own.map((l: { t: string; aside?: boolean }, i) => ({ ws: words(source(l.t, u.script), u.script === 'iast'), aside: l.aside, starts: i === first, of: i === 0 && u.meta ? u : undefined }));
+});
+
+type Spot = [line: number, word: number];
+/** A piece: from a word to a word of the lines shown. */
+export interface Cut { a: Spot; b: Spot }
+export const before = (x: Spot, y: Spot) => x[0] < y[0] || (x[0] === y[0] && x[1] < y[1]);
+export const within = (c: Cut, i: number, j: number) => !before([i, j], c.a) && !before(c.b, [i, j]);
+export const write = (c: Cut) => `${c.a.join('.')}-${c.b.join('.')}`;
+export function readCut(s?: string): Cut | undefined {
+  const m = s?.match(/^(\d+)\.(\d+)-(\d+)\.(\d+)$/);
+  return m ? { a: [+m[1], +m[2]], b: [+m[3], +m[4]] } : undefined;
+}
+/** What was chosen of a section, for an address and for a name: pāṭha|passages|piece. */
+export const part = (k: string, a: number, b: number, cut?: Cut) => `${k}|${a}-${b}|${cut ? write(cut) : ''}`;
+export function readPart(s: string | null) {
+  const m = s?.match(/^([^|]*)\|(\d+)-(\d+)\|(.*)$/);
+  return m ? { k: m[1], a: +m[2], b: +m[3], g: 0 as 0 | 1 | 2, cut: m[4] } : undefined;
 }

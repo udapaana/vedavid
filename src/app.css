@@ -43,6 +43,7 @@ input::placeholder { color: var(--faint); opacity: 1; }
 
 /* what a thing is, on the hover */
 [data-tip] { position: relative; }
+@media (hover: none) { [data-tip] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
 @media (hover: hover) {
   [data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 9; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 4px 10px; background: var(--ink); color: var(--paper); font: 400 15px/1.35 var(--english); white-space: nowrap; pointer-events: none; }
 }
