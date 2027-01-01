@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/shell.mjs",
+    "build": "vite build && bun scripts/shell.mjs",
     "check": "svelte-kit sync && svelte-check --threshold error",
-    "test": "node scripts/check-script.mjs",
+    "test": "bun scripts/check-script.mjs",
     "serve": "wrangler pages dev .svelte-kit/cloudflare --d1 DB"
   },
   "dependencies": {

@@ -20,16 +20,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-      - run: npm ci
-      - run: npm test
-      - run: npm run check
-      - run: npm run build
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run check
+      - run: bun run build
 
       # Makes what is not there yet: the Pages project, its address, and the
       # database of the review. What the token may not make, it names and leaves.
       - name: Make ready at Cloudflare
-        run: node scripts/cloudflare.mjs
+        run: bun scripts/cloudflare.mjs
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

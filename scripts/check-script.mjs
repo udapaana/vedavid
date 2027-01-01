@@ -1,4 +1,4 @@
-// The change of script, tried on every text whose source types it in a way of its own, and on signs known beforehand. Run: npm test
+// The change of script, tried on every text whose source types it in a way of its own, and on signs known beforehand. Run: bun run test
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import * as S from 'shlesha';
