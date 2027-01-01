@@ -36,7 +36,9 @@ SHEET = 24_000          # letters on a sheet of a commentary, more or less
 SIZE = 150_000          # bytes in a stretch, more or less
 
 sys.argv = sys.argv[:1]
-sys.path[:0] = [str(DATA / 'tools/companions'), str(DATA / 'tools/collate'), str(DATA / 'tools/structure')]
+sys.path[:0] = [str(DATA / 'tools/companions'), str(DATA / 'tools/collate'), str(DATA / 'tools/structure'), str(DATA / 'tools/reader')]
+import make as reader  # noqa: E402
+import marks  # noqa: E402
 import readers  # noqa: E402
 import vishvasa  # noqa: E402
 
@@ -119,6 +121,63 @@ def opening(p, c):
         if out:
             return [out, l['edition']]
     return ['', '']
+
+
+# ---------------------------------------------------------------- what the source prints within the text
+
+INSIDE = {'repeat', 'note', 'unknown', 'fifty', 'appendix_number', 'code', 'number', 'sentences', 'in_paryaya'}
+
+
+def marked_lines(wid, k):
+    """{record: (its line, its marks)} of an edition whose text and metadata have been parted; else None."""
+    path = DATA / 'marks' / wid / f'{k}.jsonl'
+    if not path.exists():
+        return None
+    with open(path, encoding='utf8') as f:
+        found = {x['id']: x['marks'] for x in map(json.loads, f)}
+    with open(DATA / 'corpus' / wid / f'{k}.jsonl', encoding='utf8') as f:
+        return {x['id']: (x['text'], found.get(x['id'], [])) for x in map(json.loads, f)}
+
+
+def in_place(raw, found):
+    """A line without its marks, and the same with those left where they stand that fall between words of the text: a phrase sung twice, a variant, a count.
+    The reader's copy names these, but does not say where they stood."""
+    text = [bool(c.strip()) for c in raw]
+    for a, b, *_ in found:
+        text[a:b] = [False] * (b - a)
+    if True not in text:
+        return '', '', []
+    first, last = text.index(True), len(text) - 1 - text[::-1].index(True)
+    said = [m for m in found if m[2] not in marks.WRAP]
+    stay = [m for m in said if m[2] in INSIDE and first < m[0] and m[1] <= last]
+    holds = [m for m in found if m[2] in marks.WRAP]
+    def about(m):           # what holds a mark: brackets on both its sides, or round it
+        before, after = [x for x in holds if x[1] == m[0]], [x for x in holds if x[0] == m[1]]
+        return [x for x in holds if x[0] <= m[0] and m[1] <= x[1]] + (before + after if before and after else [])
+    kept = [x for m in stay for x in [m, *about(m)]]
+    left = [m for m in found if m not in kept]
+    plain = lambda ms: reader.known(marks.text_only(raw, ms))
+    return plain(found), plain(left), stay
+
+
+def put_back(row, records, lines):
+    """The text of a row of the reader's copy, with what stands within it in its place, and no longer in `meta`. Says whether there was any it could not place."""
+    got = [in_place(*lines[r]) for r in records]
+    stay = [m for g in got for m in g[2]]
+    if not stay:
+        return 0
+    if '\n'.join(g[0] for g in got if g[0]) != row['text']:
+        return 1
+    row['text'] = '\n'.join(g[1] for g in got if g[1])
+    meta = dict(row['meta'])
+    for m in stay:
+        v = meta[m[2]]
+        value = reader.known(m[3]) if m[2] not in marks.SIGN else True
+        v = list(v) if isinstance(v, list) else [v]
+        v.remove({'value': value, **m[4]} if len(m) > 4 else value)
+        meta[m[2]] = v
+    row['meta'] = {k: v if len(v) > 1 else v[0] for k, v in ((k, v if isinstance(v, list) else [v]) for k, v in meta.items()) if v}
+    return 0
 
 
 def lowest(nodes):
@@ -226,6 +285,12 @@ def work(args):
     schemes = [{'k': '', 'divisions': {k: division(v) for k, v in c['divisions'].items()}, 'tree': main}]
     for k, a in c['arrangements'].items():
         schemes.append({'k': k, 'divisions': {x: division(y) for x, y in a['divisions'].items()}, 'tree': tree(a['contents'])})
+    parted = {k: marked_lines(wid, k) for k, e in c['editions'].items() if e.get('marked')}
+    astray = collections.Counter()
+    for p in passages:
+        for l in p['layers'].values():
+            if l.get('meta') and parted.get(l['edition']):
+                astray[l['edition']] += put_back(l, l['records'], parted[l['edition']])
     slim = [{'id': p['id'], 'n': p['in'][-1], 'l': p['layers'], **({'recensions': p['recensions']} if 'recensions' in p else {})} for p in passages]
     starts = stretches(slim)
     ends = starts[1:] + [len(slim)]
@@ -242,6 +307,9 @@ def work(args):
             for pid, rows in read(SRC / wid / kind / key / f['file']).items():
                 i = place.get(pid, dplace.get(pid))
                 i = base[f['beside']] + f['from'] if i is None else i
+                for r in rows:
+                    if kind == 'editions' and r.get('meta') and parted.get(key) and r.get('record'):
+                        astray[key] += put_back(r, [r['record']], parted[key])
                 got[stretch(i)].setdefault(pid, []).extend(rows)
         for n, o in got.items():
             write(out / folder / key / f'{n}.json', o)
@@ -258,6 +326,8 @@ def work(args):
                 write(out / 'e' / k / 'rest.json', rest)
                 o['rest'] = len(rest)
         editions[k] = o
+    if sum(astray.values()):
+        print(wid, 'has lines whose signs within the text could not be put back:', {k: v for k, v in astray.items() if v})
     beside, books = {}, []
     sname, said = named(w['name'])
     for k, e in c['companions'].items():
@@ -284,7 +354,7 @@ def work(args):
         books.append({**row, 'n': len(pages), **({'paged': 1} if cid in PAGED else {})})
     write(out / 'contents.json', {
         'id': wid, 'name': sname, 'en': said, 'cite': w['cite'], 'n': len(passages), 'layers': c['layers'], 'recensions': c['recensions'],
-        'starts': starts, 'schemes': schemes, 'editions': editions, 'beside': beside, 'books': [b['k'] for b in books if b.get('paged')]})
+        'starts': starts, 'schemes': schemes, 'editions': editions, **({'said': c['meta_names']} if 'meta_names' in c else {}), 'beside': beside, 'books': [b['k'] for b in books if b.get('paged')]})
     L = w['layers']
     row = {'id': wid, 'name': sname, 'en': said, 'group': group(w['name']), 'n': len(passages),
            'divisions': [[d for d in s['divisions'].values() if d] for s in schemes],

@@ -11,6 +11,7 @@
   import Icon from './Icon.svelte';
   import Place from './Place.svelte';
   import Sa from './Sa.svelte';
+  import Said from './Said.svelte';
   import Text from './Text.svelte';
   let { h }: { h: Here } = $props();
 
@@ -86,7 +87,9 @@
       <span class="row lt" role="img" data-tip={tip} aria-label={tip} style="gap: 4px; min-height: 44px"><span class="s" class:on={(seal(p.id)?.n ?? 0) > 0}><Icon name="seal" size={24} />{#if !seal(p.id) && open(p.id)}<span class="dot"></span>{/if}</span><span class="s" class:on={(seal(p.id)?.n ?? 0) > 1}><Icon name="seal" size={24} /></span></span>
     </div>
     <p class="mu">{failed ? 'The other copies could not be fetched.' : kind}</p>
+    <Said meta={l?.meta} names={h.c.said} script={ours?.script} part="over" />
     <div class="words wrap">{#each text as w, n}<button class="wd" class:sel={word === n} class:differ={differ[n]} aria-pressed={word === n} onclick={() => { word = word === n ? -1 : n; mine = ''; said = ''; }}><Text text={w} /></button>{/each}</div>
+    <Said meta={l?.meta} names={h.c.said} script={ours?.script} part="under" />
     {#if word < 0}
       {#if text.length}<p class="row mu hint"><Icon name="mark" size={22} />{copies.length ? 'choose a word, to see it in each copy' : 'choose a word, to suggest another reading'}</p>{/if}
     {:else}

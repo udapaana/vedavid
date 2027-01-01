@@ -11,6 +11,7 @@
   import Icon from './Icon.svelte';
   import Place from './Place.svelte';
   import Sa from './Sa.svelte';
+  import Said from './Said.svelte';
   let { h }: { h: Here } = $props();
 
   const all = $derived(tabs(h.c)), asked = page.url.searchParams.get('layer');
@@ -27,8 +28,8 @@
   const shown = $derived(us.slice(lo, hi + 1)), whole = $derived(lo === 0 && hi === N && N > 0);
   const go = (x: number, y: number) => { a = Math.max(0, x); b = Math.min(N, y); look = false; sel = ''; };
 
-  interface Line { ws: Cell[][]; aside?: boolean; roman: boolean }
-  const lines: Line[] = $derived(shown.flatMap((u) => u.lines.flatMap((l) => ({ ws: words(source(l.t, u.script), u.script === 'iast'), aside: l.aside, roman: u.script === 'iast' }))));
+  interface Line { ws: Cell[][]; aside?: boolean; roman: boolean; of?: Unit }
+  const lines: Line[] = $derived(shown.flatMap((u) => (u.lines.length || !u.meta ? u.lines : [{ t: '' }]).map((l: { t: string; aside?: boolean }, i) => ({ ws: words(source(l.t, u.script), u.script === 'iast'), aside: l.aside, roman: u.script === 'iast', of: i === 0 && u.meta ? u : undefined }))));
   const chars = $derived(lines.reduce((n, l) => n + l.ws.reduce((m, w) => m + w.reduce((q, c) => q + c.t.length, 0), 0), 0));
   const big = $derived((chars > 420 ? .46 : chars > 200 ? .52 : chars > 90 ? .7 : 1) * (me.z === 1 ? .78 : 1));
   const size = $derived(`clamp(${Math.round(38 * Math.max(big, .6))}px, ${(5 * big).toFixed(2)}vw, ${Math.round(72 * big)}px)`);
@@ -77,6 +78,7 @@
     <div class="text">
       {#if shown[0]?.title}<p class="sa mu">{t(shown[0].title)}</p>{/if}
       {#each lines as l, i}
+        {#if l.of}<div><Said meta={l.of.meta} names={h.c.said} script={l.of.script} part="over" /></div>{/if}
         <div class="sa line" class:aside={l.aside} class:tight={!!tab.edition || tab.k === 'pada'} style:font-size={l.aside ? '18px' : size} lang="sa">
           {#each l.ws as w, j}
             {@const see = sees(i, j)}

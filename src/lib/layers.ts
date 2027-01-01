@@ -1,5 +1,5 @@
 import { entries } from './data';
-import type { Contents, Passage } from './types';
+import type { Contents, Meta, Passage } from './types';
 import type { Here } from './here';
 
 export interface Tab { k: string; name: string; edition?: string }
@@ -14,7 +14,7 @@ export function tabs(c: Contents): Tab[] {
   return [...own, ...more.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k))];
 }
 
-export interface Unit { label: string; lines: { t: string; aside?: boolean }[]; script: string; state: string; title?: string; unsure?: boolean; p?: Passage }
+export interface Unit { label: string; lines: { t: string; aside?: boolean }[]; script: string; state: string; title?: string; unsure?: boolean; meta?: Meta; p?: Passage }
 
 /** The text of a section, one unit to recite after another. */
 export async function units(h: Here, tab: Tab): Promise<Unit[]> {
@@ -22,7 +22,7 @@ export async function units(h: Here, tab: Tab): Promise<Unit[]> {
   const split = (t: string, led = false) => { const l = t.split('\n').map((x) => x.trim()).filter(Boolean); return l.map((t, i) => ({ t, aside: led ? i === 0 && l.length > 1 : /^\(/.test(t) })); };
   if (!tab.edition) return ps.map(({ p }) => {
     const l = p.l[tab.k];
-    return { label: p.n, lines: split(l?.text ?? ''), script: l?.edition ? c.editions[l.edition].script : 'devanagari', state: l?.state ?? 'missing', title: l?.beside?.title?.join(' '), unsure: l?.unconfirmed, p };
+    return { label: p.n, lines: split(l?.text ?? ''), script: l?.edition ? c.editions[l.edition].script : 'devanagari', state: l?.state ?? 'missing', title: l?.beside?.title?.join(' '), unsure: l?.unconfirmed, meta: l?.meta, p };
   });
   const e = c.editions[tab.edition], got = await entries(c, 'e', tab.edition, ps.map((x) => x.at));
   const led = tab.k === 'jata' || tab.k === 'ghana';

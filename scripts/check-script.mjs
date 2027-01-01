@@ -29,6 +29,7 @@ let n = 0;
 for (const v of ix.vedas) for (const s of v.shakhas) for (const k of s.works) {
   const c = JSON.parse(fs.readFileSync(`static/data/${k.id}/contents.json`, 'utf8'));
   for (let i = 0; i < c.starts.length; i++) for (const p of JSON.parse(fs.readFileSync(`static/data/${k.id}/p/${i}.json`, 'utf8'))) for (const l of Object.values(p.l)) {
+    for (const v of Object.values(l.meta ?? {}).flat()) { const x = typeof v === 'object' ? v.value : v; if (typeof x === 'string') for (const m of source(x, c.editions[l.edition].script).match(/[A-Za-z~#$&^]+/g) ?? []) if (c.editions[l.edition].script === 'baraha-vedavms') left[m] = (left[m] ?? 0) + 1; }
     if (!l.text) continue;
     const from = c.editions[l.edition].script, t = source(l.text, from);
     n++;

@@ -7,6 +7,7 @@
   import Icon from './Icon.svelte';
   import Place from './Place.svelte';
   import Sa from './Sa.svelte';
+  import Said from './Said.svelte';
   import Text from './Text.svelte';
   let { h }: { h: Here } = $props();
 
@@ -48,7 +49,9 @@
         <div style="min-width: 0">
           {@render asides(l?.before, from)}
           {#if l?.beside?.title}<p class="mu head"><Text text={l.beside.title.join(' ')} /></p>{/if}
-          {#if l?.text}<p class="tx"><Text text={l.text} script={from} /></p>{:else}<p class="row mu" style="gap: 10px"><Icon name="gap" size={26} />{l?.state === 'unsettled' ? 'perhaps held, but not yet tied to its place' : 'not held'}</p>{/if}
+          <Said meta={l?.meta} names={h.c.said} script={from} part="over" />
+          {#if l?.text}<p class="tx"><Text text={l.text} script={from} /></p>{:else if !l?.meta}<p class="row mu" style="gap: 10px"><Icon name="gap" size={26} />{l?.state === 'unsettled' ? 'perhaps held, but not yet tied to its place' : 'not held'}</p>{/if}
+          <Said meta={l?.meta} names={h.c.said} script={from} part="under" />
           {@render asides(l?.after, from)}
           {#each Object.entries(p.recensions ?? {}).filter(([, r]) => r.text) as [k, r]}<p class="mu" style="font-size: 16px"><Sa w={(h.c.recensions[k] ?? k).toLowerCase()} /></p><p class="tx"><Text text={r.text!} script={script(r.edition)} /></p>{/each}
           {#if open[p.id]}{#each com as x}{@render commentary(x)}{/each}{/if}
