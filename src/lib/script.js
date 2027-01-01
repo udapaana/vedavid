@@ -78,7 +78,7 @@ const CELL = new RegExp(`(?:[${C}]\u093c?(?:\u094d[${C}]\u093c?)*\u094d?|[${V}])
 const DIVIDES = /^[\u00a0\u0964\u0965|]$/, HEAD = new RegExp(`^[${C}${V}]`), CLOSED = new RegExp(`\u094d[${MARKS}]*$`);
 
 /** A tone typed before a visarga or an anusvāra is set after it: in that order alone does the font join them. Both remain. @param {string} s */
-const tail = (s) => s.replace(/([\u0951\u0952\u1cd0-\u1ce8\ua8e0-\ua8f1]+)([ंःంః])/g, '$2$1');
+const tail = (s) => s.replace(/([\u0951\u0952\u1cd0-\u1ce8\ua8e0-\ua8f1¹²³⁰-⁹ʰ-˿ᴬ-ᵪ]+)([ंःంః])/g, '$2$1');
 /** The syllables of a word, each with what hangs on it. @param {string} word @returns {{t: string, d?: 1}[]} */
 export function cells(word) {
   /** @type {{t: string, d?: 1}[]} */ const out = [];
