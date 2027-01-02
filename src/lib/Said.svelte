@@ -4,12 +4,12 @@
   import Icon from './Icon.svelte';
   import Sa from './Sa.svelte';
   import Text from './Text.svelte';
-  let { meta, names = {}, script = 'devanagari', part }: { meta?: Meta; names?: Record<string, string>; script?: string; part: 'over' | 'under' } = $props();
+  let { meta, names = {}, script = 'devanagari', n = '', part }: { meta?: Meta; names?: Record<string, string>; script?: string; n?: string; part: 'over' | 'under' } = $props();
   const TITLE = ['division', 'heading', 'invocation', 'ascription', 'title', 'name'], SEER = ['rishi', 'devata', 'chandas', 'alternative'];
   const SA: Record<string, string> = { rishi: 'ṛṣi', devata: 'devatā', chandas: 'chandas', anuvaka: 'anuvāka', matra: 'mātrā' };
   const list = (v: Value | Value[]) => (Array.isArray(v) ? v : [v]).map((x) => (typeof x === 'object' ? x : { value: x, verses: undefined, doubt: undefined }));
   const of = (ks: string[]) => ks.filter((k) => meta && k in meta).map((k) => ({ k, vs: list(meta![k]) }));
-  const title = $derived(of(TITLE)), seer = $derived(of(SEER)), rest = $derived(of(Object.keys(meta ?? {}).filter((k) => !TITLE.includes(k) && !SEER.includes(k))));
+  const title = $derived(of(TITLE)), seer = $derived(of(SEER)), rest = $derived(of(Object.keys(meta ?? {}).filter((k) => !TITLE.includes(k) && !SEER.includes(k) && !(k === 'number' && String(meta![k]) === n))));      // the number of the passage is beside it already
   const label = (k: string) => (names[k] ?? k).toLowerCase();
 </script>
 

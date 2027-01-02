@@ -48,10 +48,9 @@
         <span class="sa mu num">{t(p.n)}</span>
         <div style="min-width: 0">
           {@render asides(l?.before, from)}
-          {#if l?.beside?.title}<p class="mu head"><Text text={l.beside.title.join(' ')} /></p>{/if}
           <Said meta={l?.meta} names={h.c.said} script={from} part="over" />
           {#if l?.text}<p class="tx"><Text text={l.text} script={from} /></p>{:else if !l?.meta}<p class="row mu" style="gap: 10px"><Icon name="gap" size={26} />{l?.state === 'unsettled' ? 'perhaps held, but not yet tied to its place' : 'not held'}</p>{/if}
-          <Said meta={l?.meta} names={h.c.said} script={from} part="under" />
+          <Said meta={l?.meta} names={h.c.said} script={from} n={p.n} part="under" />
           {@render asides(l?.after, from)}
           {#each Object.entries(p.recensions ?? {}).filter(([, r]) => r.text) as [k, r]}<p class="mu" style="font-size: 16px"><Sa w={(h.c.recensions[k] ?? k).toLowerCase()} /></p><p class="tx"><Text text={r.text!} script={script(r.edition)} /></p>{/each}
           {#if open[p.id]}{#each com as x}{@render commentary(x)}{/each}{/if}
@@ -74,7 +73,6 @@
   li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 20px; padding: 16px 0; border-top: 1px solid var(--rule); }
   .num { font-size: 16px; padding-top: 5px; }
   .tx { font-size: 22px; }
-  .head { font-size: 16px; padding-bottom: 4px; }
   .com { margin: 14px 0 18px; padding-left: 16px; border-left: 2px solid var(--rule-2); }
   .ct { font-size: 19px; margin-top: 4px; }
   li > button { align-self: start; }

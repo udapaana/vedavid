@@ -7,7 +7,7 @@ export interface Beside { kind: string; name?: string; title?: string; en?: stri
 export type Value = string | number | boolean | { value: string | number | boolean; verses?: string; doubt?: boolean };
 export type Meta = Record<string, Value | Value[]>;
 export interface Aside { kind: string; text: string }
-export interface Layer { state: string; edition?: string; records?: string[]; text?: string; meta?: Meta; unconfirmed?: boolean; beside?: Record<string, string[]>; before?: Aside[]; after?: Aside[] }
+export interface Layer { state: string; edition?: string; records?: string[]; text?: string; meta?: Meta; unconfirmed?: boolean; before?: Aside[]; after?: Aside[] }
 export interface Passage { id: string; n: string; l: Record<string, Layer>; recensions?: Record<string, Layer & { same_letters?: boolean }> }
 export interface Entry { record?: string; text?: string; label?: string; see?: string; to?: string; unconfirmed?: boolean; item?: string; item_page?: number; printed_page?: number }
 export interface Contents { id: string; name: string; en: string; cite: string; n: number; layers: Record<string, { name: string; accented: number; plain: number; unsettled: number; missing: number }>; recensions: Record<string, string>; starts: number[]; schemes: Scheme[]; editions: Record<string, Edition>; beside: Record<string, Beside>; books: string[]; said?: Record<string, string> }

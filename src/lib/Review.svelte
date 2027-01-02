@@ -89,7 +89,7 @@
     <p class="mu">{failed ? 'The other copies could not be fetched.' : kind}</p>
     <Said meta={l?.meta} names={h.c.said} script={ours?.script} part="over" />
     <div class="words wrap">{#each text as w, n}<button class="wd" class:sel={word === n} class:differ={differ[n]} aria-pressed={word === n} onclick={() => { word = word === n ? -1 : n; mine = ''; said = ''; }}><Text text={w} /></button>{/each}</div>
-    <Said meta={l?.meta} names={h.c.said} script={ours?.script} part="under" />
+    <Said meta={l?.meta} names={h.c.said} script={ours?.script} n={p.n} part="under" />
     {#if word < 0}
       {#if text.length}<p class="row mu hint"><Icon name="mark" size={22} />{copies.length ? 'choose a word, to see it in each copy' : 'choose a word, to suggest another reading'}</p>{/if}
     {:else}

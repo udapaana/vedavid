@@ -14,7 +14,15 @@ is(source('pratyu#ShTaq(gm)q rakShaqH', 'baraha-vedavms'), 'प्रत्य�
 is(to('इ॒षे', 1), 'i̱ṣe');
 is(to('agnim īḷe', 0), 'अग्निम् ईळे');
 is(to('न\ua8e2ः', 0), 'नः\ua8e2');
-is(to('ख़ जय़या', 1), 'kh\u0307a jaẏayā'.normalize('NFC'));
+is(to('ख़ जय़या ड़', 1), 'ḵa jaẏayā ḍ\u0307a'.normalize('NFC'));
+is(to('रा॒ꣳ॒स॑', 1), 'rā\u0331ꣳsa\u030d');
+is(to('सꣴ', 1), 'saꣴ');
+is(to('प्रउ॑ग क:', 1), 'praü\u030dga ka:');
+is(to('तीर्ऋ', 1), 'tīrṛ');
+is(to('विश्वम्\u030d', 1), 'viśvam\u030d');
+is(to('भ्व१॑ः॒', 1), 'bhva1\u0331\u030dḥ');
+is(to('ŕ̥tāya', 0), 'ऋ॑ताय');
+is(to('1.24.q', 0), '१.२४.q');
 is(to('ऱि॒ ऩ् मॉ', 1), 'r\u0324i\u0331 n\u0324 mô');
 is(to('सॊमा॑', 1), 'sŏmā\u030d');
 is(to('praüga', 0), 'प्रउग');

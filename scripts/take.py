@@ -139,7 +139,7 @@ def marked_lines(wid, k):
         return {x['id']: (x['text'], found.get(x['id'], [])) for x in map(json.loads, f)}
 
 
-def in_place(raw, found):
+def in_place(raw, found, regular):
     """A line without its marks, and the same with those left where they stand that fall between words of the text: a phrase sung twice, a variant, a count.
     The reader's copy names these, but does not say where they stood."""
     text = [bool(c.strip()) for c in raw]
@@ -156,13 +156,13 @@ def in_place(raw, found):
         return [x for x in holds if x[0] <= m[0] and m[1] <= x[1]] + (before + after if before and after else [])
     kept = [x for m in stay for x in [m, *about(m)]]
     left = [m for m in found if m not in kept]
-    plain = lambda ms: reader.known(marks.text_only(raw, ms))
+    plain = lambda ms: regular(marks.text_only(raw, ms))
     return plain(found), plain(left), stay
 
 
-def put_back(row, records, lines):
+def put_back(row, records, lines, regular):
     """The text of a row of the reader's copy, with what stands within it in its place, and no longer in `meta`. Says whether there was any it could not place."""
-    got = [in_place(*lines[r]) for r in records]
+    got = [in_place(*lines[r], regular) for r in records]
     stay = [m for g in got for m in g[2]]
     if not stay:
         return 0
@@ -172,12 +172,20 @@ def put_back(row, records, lines):
     meta = dict(row['meta'])
     for m in stay:
         v = meta[m[2]]
-        value = reader.known(m[3]) if m[2] not in marks.SIGN else True
+        value = reader.known(m[3], regular) if m[2] not in marks.SIGN else True
         v = list(v) if isinstance(v, list) else [v]
         v.remove({'value': value, **m[4]} if len(m) > 4 else value)
         meta[m[2]] = v
     row['meta'] = {k: v if len(v) > 1 else v[0] for k, v in ((k, v if isinstance(v, list) else [v]) for k, v in meta.items()) if v}
     return 0
+
+
+def once(row):
+    """`beside` says over again, in its old form, what `meta` says. Dropped, where it is so."""
+    flat = lambda v: [str(x) for x in (v if isinstance(v, list) else [v])]
+    b, m = row.get('beside'), row.get('meta', {})
+    if isinstance(b, dict) and all(k in m and flat(m[k]) == flat(v) for k, v in b.items()):
+        del row['beside']
 
 
 def lowest(nodes):
@@ -286,11 +294,13 @@ def work(args):
     for k, a in c['arrangements'].items():
         schemes.append({'k': k, 'divisions': {x: division(y) for x, y in a['divisions'].items()}, 'tree': tree(a['contents'])})
     parted = {k: marked_lines(wid, k) for k, e in c['editions'].items() if e.get('marked')}
+    regular = {k: reader.signs.regular(f'{wid}/{k}', {'baraha-vedavms': 'baraha', 'iast': 'roman'}.get(c['editions'][k]['script'], '')) for k in parted}
     astray = collections.Counter()
     for p in passages:
         for l in p['layers'].values():
             if l.get('meta') and parted.get(l['edition']):
-                astray[l['edition']] += put_back(l, l['records'], parted[l['edition']])
+                astray[l['edition']] += put_back(l, l['records'], parted[l['edition']], regular[l['edition']])
+            once(l)
     slim = [{'id': p['id'], 'n': p['in'][-1], 'l': p['layers'], **({'recensions': p['recensions']} if 'recensions' in p else {})} for p in passages]
     starts = stretches(slim)
     ends = starts[1:] + [len(slim)]
@@ -309,7 +319,8 @@ def work(args):
                 i = base[f['beside']] + f['from'] if i is None else i
                 for r in rows:
                     if kind == 'editions' and r.get('meta') and parted.get(key) and r.get('record'):
-                        astray[key] += put_back(r, [r['record']], parted[key])
+                        astray[key] += put_back(r, [r['record']], parted[key], regular[key])
+                    once(r)
                 got[stretch(i)].setdefault(pid, []).extend(rows)
         for n, o in got.items():
             write(out / folder / key / f'{n}.json', o)

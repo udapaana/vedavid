@@ -98,7 +98,6 @@
       <ol class="nums row" aria-label="passages">{#each near as { u, i } (i)}<li><button class="n sa" class:wide={u.label.length > 4} class:on={i >= lo && i <= hi} aria-pressed={i >= lo && i <= hi} aria-label="passage {i + 1}" onclick={() => go(i, i)}>{t(us.every((x, j) => j === 0 || x.label !== us[j - 1].label) ? u.label : String(i + 1))}</button></li>{/each}</ol>
     {/if}
     <div class="text" bind:this={text}>
-      {#if shown[0]?.title}<p class="sa mu">{t(shown[0].title)}</p>{/if}
       {#each lines as l, i}
         {#if l.of}<div><Said meta={l.of.meta} names={h.c.said} script={l.of.script} part="over" /></div>{/if}
         <div class="sa line" class:aside={l.aside} class:tight={!!tab.edition || tab.k === 'pada'} style:font-size={l.aside ? '18px' : size} lang="sa">
