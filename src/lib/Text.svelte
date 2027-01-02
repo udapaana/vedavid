@@ -11,7 +11,7 @@
 
 <style>
   .x { white-space: pre-line; overflow-wrap: anywhere; }
-  .fixed { font-family: 'Gentium Book Plus', Georgia, serif; }
+  .fixed { font-family: roman, devanagari, rest, serif; }
   b { font-weight: 400; color: var(--fire); }
   :global(.letter) { font-size: .66em; color: var(--fire); vertical-align: .45em; }
   :global(.sign) { color: var(--fire); font-size: .7em; vertical-align: .5em; }

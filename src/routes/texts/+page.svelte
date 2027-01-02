@@ -73,9 +73,9 @@
   .want summary::-webkit-details-marker { display: none; }
   .want li { font-size: 16px; padding: 4px 0; max-width: 300px; }
   .who { gap: 0 22px; margin-bottom: 12px; font-size: 17px; }
-  .e { display: grid; grid-template-columns: minmax(0, 1fr) 150px 64px; align-items: center; gap: 24px; min-height: 70px; }
+  .e { display: grid; grid-template-columns: minmax(0, 1fr) 150px 64px; align-items: center; gap: 24px; min-height: 72px; padding: 6px 0; border-top: 1px solid var(--rule); }
   .w { min-width: 0; }
-  .nm { display: block; font-size: 23px; line-height: 1.5; }
+  .nm { display: block; font-size: 21px; line-height: 1.5; }
   .nm :global(.sa) { line-height: 1.5; }
   .s { font-size: 16px; }
   .dv { font-size: 15px; }

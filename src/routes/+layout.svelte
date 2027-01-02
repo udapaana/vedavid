@@ -70,17 +70,19 @@
 <style>
   .name { position: fixed; z-index: 20; transform: translate(-50%, -100%); padding: 5px 12px; background: var(--ink); color: var(--paper); font-size: 16px; line-height: 1.35; white-space: nowrap; pointer-events: none; }
   .name.below { transform: translate(-50%, 0); }
-  header { position: relative; min-height: 70px; padding: 14px 36px 0 40px; }
-  .home { font-size: 27px; line-height: 1.5; }
+  header { position: sticky; top: 0; z-index: 10; height: var(--head); padding: 0 max(var(--pad), calc((100vw - var(--wide)) / 2 + var(--pad))); background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule-2); }
+  .home { font-size: 22px; line-height: 1.5; color: var(--fire); }
   nav { gap: 10px; }
-  nav .i { min-width: 48px; min-height: 56px; }
+  nav .i { min-width: 48px; min-height: 52px; }
+  nav .i:global(.on) { background-position: 50% 100%; }
   .scripts { position: relative; margin-left: 18px; }
-  .g { min-height: 56px; font: 400 25px/1.2 'Tiro Devanagari Sanskrit', 'Gentium Book Plus', 'Noto Serif Telugu', serif; }
-  .pop { position: absolute; z-index: 8; right: 0; top: 56px; display: flex; gap: 6px; padding: 10px 14px; background: var(--paper); box-shadow: 0 10px 40px rgba(37, 34, 29, .18); }
+  .g { font: 400 20px/1.2 devanagari, roman, telugu, serif; }
+  .scripts > .g::before { content: ''; position: absolute; inset: 6px 4px; border: 1px solid var(--rule-2); }
+  .pop { position: absolute; z-index: 8; right: 0; top: 50px; display: flex; gap: 6px; padding: 6px 10px; background: var(--paper); border: 1px solid var(--rule-2); }
   .again { border-bottom: 2px solid var(--fire); min-height: 44px; }
   @media (max-width: 860px) {
-    header { padding: 6px 10px 0 16px; min-height: 62px; }
-    .home { font-size: 23px; }
+    header { padding: 0 10px 0 var(--pad); }
+    .home { font-size: 20px; }
     nav, .scripts { gap: 0; margin-left: 2px; }
   }
 </style>

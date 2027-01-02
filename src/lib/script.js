@@ -42,6 +42,13 @@ const letters = (/** @type {string} */ x) => x.replace(/\[((?:Consonant|Vowel)[A
 /** Devanāgarī as the font needs it: a stroke that follows a visarga stands under the syllable. @param {string} s */
 const deva = (s) => s.replace(new RegExp(`ः([${ACCENT}\ua8e0-\ua8f1]+)`, 'g'), '$1\ue903').replace(new RegExp(` (?=[${ACCENT}])`, 'g'), '\u00a0');
 
+/** Two signs that a browser takes for devanāgarī alone: in another script it would part them from their letter. Our fonts draw them at these places too. */
+const borne = (/** @type {string} */ x) => x.replace(/ऀ/g, '\u0352').replace(/ॗ/g, '\u032b');
+/** Letters of devanāgarī that shlesha does not turn into telugu. @type {Record<string, string>} */
+const TELUGU = { ऱ: 'ఱ', ऩ: 'న\u0c3c', ऴ: 'ఴ' };
+/** A vowel sign typed after a vowel: kept apart, or the browser puts a dotted circle between them. */
+const apart = (/** @type {string} */ x) => x.replace(/([अ-औॠॡॲ-ॷఅ-ఔ])(?=[\u093a\u093b\u093e-\u094c\u094e\u094f\u0955-\u0957\u0962\u0963\u032b\u0c3e-\u0c4c])/g, '$1\u200c');
+
 /** @param {(text: string, from: string, to: string) => string} shlesha */
 export function scripts(shlesha) {
   /** The typists' English stands among the Sanskrit in the same letters. A line of it is known by words that no Sanskrit has. @param {string} s */
@@ -64,10 +71,11 @@ export function scripts(shlesha) {
   function one(s, z) {
     if (!s) return s;
     if (DEVA.test(s)) {
+      s = s.replace(/ౢ/g, 'ॢ'); // one printed text has the telugu sign for this vowel
       const u = s.replace(/ᳪ/g, 'ꣳ');
-      if (z === 0) return tail(deva(s));
-      if (z === 2) return tail(sam(shlesha(u, 'devanagari', 'telugu')));
-      return sam(roman(letters(shlesha(alone(u).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966)), 'devanagari', 'iast'))).replace(/ꣲ/g, 'm̐'));
+      if (z === 0) return tail(apart(deva(s)));
+      if (z === 2) return tail(apart(borne(sam(shlesha(u.replace(/[ऱऩऴ]/g, (c) => TELUGU[c]), 'devanagari', 'telugu')))));
+      return borne(sam(roman(letters(shlesha(alone(u).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966)), 'devanagari', 'iast'))).replace(/ꣲ/g, 'm̐')));
     }
     if (/[A-Z]/.test(s) || english(s)) return s;
     if (z === 1) return s;

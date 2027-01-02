@@ -17,9 +17,9 @@
 </div>
 
 <style>
-  .where { padding: 22px var(--pad) 0; }
+  .where { max-width: var(--wide); margin: 0 auto; padding: 18px var(--pad) 0; }
   .wrap { gap: 0 34px; }
-  .v { font-size: 22px; }
-  .s { font-size: 18px; margin-top: 4px; }
+  .v { font-size: 21px; }
+  .s { font-size: 17px; margin-top: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-2); }
   @media (max-width: 860px) { .where { padding-top: 14px; } .wrap { gap: 0 18px; } .v { font-size: 18px; } .s { font-size: 16px; } }
 </style>

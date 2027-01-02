@@ -69,13 +69,13 @@
 </main>
 
 <style>
-  .read { max-width: 1100px; }
+  .read { max-width: 980px; }
   ol { margin-top: 24px; }
-  li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 28px; padding: 12px 0; }
+  li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 20px; padding: 16px 0; border-top: 1px solid var(--rule); }
   .num { font-size: 16px; padding-top: 5px; }
   .tx { font-size: 22px; }
   .head { font-size: 16px; padding-bottom: 4px; }
-  .com { margin: 14px 0 18px; }
+  .com { margin: 14px 0 18px; padding-left: 16px; border-left: 2px solid var(--rule-2); }
   .ct { font-size: 19px; margin-top: 4px; }
   li > button { align-self: start; }
   .front summary { list-style: none; cursor: pointer; color: var(--faint); }

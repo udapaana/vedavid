@@ -8,18 +8,13 @@
     "dev": "vite dev",
     "build": "vite build && bun scripts/fits.mjs",
     "check": "svelte-kit sync && svelte-check --threshold error",
-    "test": "bun scripts/check-script.mjs",
+    "test": "sh -c 'bun scripts/check-fonts.mjs & f=$!; bun scripts/check-script.mjs; s=$?; wait $f && exit $s'",
     "serve": "wrangler dev -c wrangler.local.jsonc"
   },
   "dependencies": {
     "shlesha": "^0.7.1"
   },
   "devDependencies": {
-    "@fontsource/alegreya-sans": "^6.0.3",
-    "@fontsource/gentium-book-plus": "^6.0.2",
-    "@fontsource/noto-sans-devanagari": "^6.0.1",
-    "@fontsource/noto-serif-telugu": "^6.0.1",
-    "@fontsource/tiro-devanagari-sanskrit": "^6.0.2",
     "@sveltejs/adapter-cloudflare": "^7.2.8",
     "@sveltejs/kit": "^2.0.0",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",

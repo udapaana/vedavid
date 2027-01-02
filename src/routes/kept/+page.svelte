@@ -67,7 +67,7 @@
   .page { max-width: 1000px; }
   section { margin-bottom: 34px; }
   .work { margin-top: 8px; }
-  li { display: flex; align-items: center; }
+  li { display: flex; align-items: center; border-top: 1px solid var(--rule); }
   a { display: grid; grid-template-columns: minmax(96px, auto) minmax(0, 1fr) auto; align-items: center; gap: 14px; flex: 1; min-width: 0; min-height: 52px; }
   .num { font-size: 16px; }
   .o { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -149,8 +149,8 @@
 </div>
 
 <style>
-  .sheet { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 84px); }
-  .side { padding: 20px 0 32px 40px; }
+  .sheet { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - var(--head)); max-width: var(--wide); margin: 0 auto; }
+  .side { padding: 26px 24px 32px var(--pad); border-right: 1px solid var(--rule); }
   .openings { margin-top: 14px; }
   .openings .b { font-size: 18px; max-width: 250px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; line-height: 44px; }
   main { display: flex; flex-direction: column; padding: 26px 64px 24px 88px; }
@@ -160,15 +160,15 @@
   .line { display: flex; flex-wrap: wrap; gap: 18px .36em; line-height: 1.8; overflow-wrap: anywhere; }
   .line.tight { row-gap: 6px; }
   .line.aside { color: var(--faint); }
-  .w { display: inline-flex; flex-wrap: wrap; align-items: baseline; border-radius: 3px 6px 4px 7px; }
+  .w { display: inline-flex; flex-wrap: wrap; align-items: baseline; }
   .w { max-width: 100%; min-width: 0; line-height: inherit; text-align: left; }
   .w.out { opacity: .26; }
   .veil { background: var(--veil); }
   .hid { visibility: hidden; display: inline-flex; flex-wrap: wrap; align-items: baseline; }
   .c { line-height: inherit; white-space: pre-wrap; text-align: left; }
-  .marked { background: #e6e0d3; }
-  .sel { background: #ecdccb; }
-  .foot { position: sticky; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; background: var(--paper); padding: 10px 0 8px; }
+  .marked { background: var(--veil); }
+  .sel { background: var(--soft); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; background: var(--paper); padding: 10px 0 8px; border-top: 1px solid var(--rule-2); }
   .syl { display: flex; align-items: center; gap: 8px; min-height: 72px; }
   .syl p { font-size: 40px; line-height: 1.7; margin-right: 12px; }
   .tools { display: flex; align-items: center; gap: 22px; }
@@ -176,8 +176,8 @@
   .count span { position: absolute; left: 100%; margin-left: -6px; font-size: 16px; line-height: 1; }
   @media (max-width: 1180px) { .tools { flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; } main { padding: 26px 32px 16px; } }
   @media (max-width: 860px) {
-    .sheet { display: flex; flex-direction: column; min-height: calc(100dvh - 62px); }
-    .side { padding: 8px 16px 0; }
+    .sheet { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head)); }
+    .side { padding: 12px 16px 0; border: 0; }
     .openings { display: none; }
     main { flex: 1; padding: 4px 16px 0; }
     .pathas { gap: 0 16px; font-size: 17px; }

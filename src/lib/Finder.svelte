@@ -116,19 +116,19 @@
 </main>
 
 <style>
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; }
-  .works { gap: 0 30px; font-size: 18px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+  .works { gap: 0 22px; font-size: 17px; }
   .tools { gap: 4px; }
-  label { gap: 6px; width: 230px; }
+  label { gap: 6px; width: 200px; }
   label input { min-height: 44px; font-size: 18px; }
   .under { margin-top: 26px; }
   .ways { margin-bottom: 10px; gap: 0 22px; font-size: 17px; }
   ol { display: grid; gap: 0 56px; grid-template-columns: minmax(0, 620px); }
   ol.double { grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  li { min-height: 54px; min-width: 0; }
+  li { min-height: 54px; min-width: 0; border-top: 1px solid var(--rule); }
   li a { display: grid; grid-template-columns: minmax(38px, auto) minmax(0, 1fr) 110px; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 48px; }
   .num { font-size: 16px; }
-  .o { font-size: 20px; line-height: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .o { font-size: 19px; line-height: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .h { width: 22px; flex: none; }
   .h .on { display: flex; }
   @media (max-width: 1180px) { ol.double { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); } }

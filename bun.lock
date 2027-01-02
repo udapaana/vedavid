@@ -8,11 +8,6 @@
         "shlesha": "^0.7.1",
       },
       "devDependencies": {
-        "@fontsource/alegreya-sans": "^6.0.3",
-        "@fontsource/gentium-book-plus": "^6.0.2",
-        "@fontsource/noto-sans-devanagari": "^6.0.1",
-        "@fontsource/noto-serif-telugu": "^6.0.1",
-        "@fontsource/tiro-devanagari-sanskrit": "^6.0.2",
         "@sveltejs/adapter-cloudflare": "^7.2.8",
         "@sveltejs/kit": "^2.0.0",
         "@sveltejs/vite-plugin-svelte": "^5.0.0",
@@ -98,16 +93,6 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.25.12", "", { "os": "win32", "cpu": "ia32" }, "sha512-HkqnmmBoCbCwxUKKNPBixiWDGCpQGVsrQfJoVGYLPT41XWF8lHuE5N6WhVia2n4o5QK5M4tYr21827fNhi4byQ=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.25.12", "", { "os": "win32", "cpu": "x64" }, "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA=="],
-
-    "@fontsource/alegreya-sans": ["@fontsource/alegreya-sans@6.0.3", "", {}, "sha512-27+vknL0SJuEgyiUMBIg3nm8+v/Ou/s86fK+pAUITNNVjcim1bZ6PrCexjWSyXBAOWjH09JagebjwPcLpa310Q=="],
-
-    "@fontsource/gentium-book-plus": ["@fontsource/gentium-book-plus@6.0.2", "", {}, "sha512-gUHJrTysgewotBrZbnANxkhHiSZh40xmIPMEMcW1iQg/j1LCxaAT1pp/kHs5Z6xqU3Eb6AzrkB7pOCOQnOBljQ=="],
-
-    "@fontsource/noto-sans-devanagari": ["@fontsource/noto-sans-devanagari@6.0.1", "", {}, "sha512-ZEBeK9+KEReEs7TDqyvoEgMiTz2nUEnBcvikxRJObVmYXkKZ4UKZRCpRm21+UT+ZSzUcYb7wI+mJbaTmRW0lsw=="],
-
-    "@fontsource/noto-serif-telugu": ["@fontsource/noto-serif-telugu@6.0.1", "", {}, "sha512-Vdpzj6OrCY69aX8zRvoEapyFVlTvktbw3P6NX8BfGtqUT8725/F/bHZfZELZ5eGop+VPuluWzDxw/J/tISUp1w=="],
-
-    "@fontsource/tiro-devanagari-sanskrit": ["@fontsource/tiro-devanagari-sanskrit@6.0.2", "", {}, "sha512-LDzM999qj5VqqczGNrwa4Z9Tiq2vrmUWvwMWAp8J/EWzVtenHkyWk7ZBuYEj0KS37gtbwH9RyttietD011+uaA=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

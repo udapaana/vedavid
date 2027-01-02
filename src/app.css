@@ -1,20 +1,16 @@
-@import '@fontsource/tiro-devanagari-sanskrit/400.css';
-@import '@fontsource/noto-serif-telugu/400.css';
-@import '@fontsource/noto-sans-devanagari/400.css';
-@import '@fontsource/gentium-book-plus/400.css';
-@import '@fontsource/alegreya-sans/400.css';
-@import './lib/brush.css';
+@import './lib/fonts.css';
 
-/* Tiro's visarga at U+E903: a stroke that follows a visarga stands under the syllable */
-@font-face { font-family: visarga; src: url(/fonts/visarga.woff2) format('woff2'); unicode-range: U+E903; }
-
-:root { --paper: #f6f4ef; --ink: #25221d; --faint: #686155; --fire: #b8481a; --veil: #e9e4d9; --english: 'Alegreya Sans', sans-serif; --pad: 40px; }
+:root {
+  --paper: #fff; --sunken: #faf7f0; --ink: #0f1419; --faint: #6b6558; --quiet: #857c6b; --rule: #f0e9da; --rule-2: #e7e2d9;
+  --fire: #f97316; --soft: #fde7c8; --veil: #f3ecde;
+  --english: label, ui-monospace, monospace, devanagari, rest; --under: linear-gradient(var(--fire), var(--fire)); --pad: 24px; --wide: 1320px; --head: 53px;
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--english); -webkit-font-smoothing: antialiased; }
-.sa { font-family: 'Tiro Devanagari Sanskrit', visarga, 'Noto Sans Devanagari', serif; line-height: 1.8; }
-.z1 .sa { font-family: 'Gentium Book Plus', Georgia, serif; line-height: 1.7; }
-.z2 .sa { font-family: 'Noto Serif Telugu', 'Noto Sans Devanagari', serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--english); -webkit-font-smoothing: antialiased; }
+.sa { font-family: devanagari, roman, rest, serif; line-height: 1.8; }
+.z1 .sa { font-family: roman, devanagari, rest, serif; line-height: 1.7; }
+.z2 .sa { font-family: telugu, devanagari, roman, rest, serif; line-height: 2; }
 .en { font-family: var(--english); }
 a { color: inherit; text-decoration: none; }
 button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: inherit; }
@@ -32,14 +28,16 @@ h1, h2, p { margin: 0; font-weight: 400; }
 /* an icon, a word, a number: things to press */
 .i { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .b { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--faint); }
-.b.on, .i.u.on { color: var(--ink); background: var(--stroke) 50% calc(100% - 2px) / 100% 7px no-repeat; }
+.b.on, .i.u.on { color: var(--ink); background: var(--under) 50% calc(100% - 6px) / 100% 2px no-repeat; }
+.i.u.on { background-size: 24px 2px; }
 .i.u { color: var(--faint); }
 .n { min-width: 44px; min-height: 44px; padding: 0 6px; text-align: center; color: var(--faint); font-size: 18px; }
-.n.on { color: var(--ink); background: var(--enso) 50% / 42px no-repeat; }
-.n.wide.on { background: var(--stroke) 50% calc(100% - 2px) / 100% 7px no-repeat; }
-.ln { display: block; flex: none; height: 6px; background: var(--line) 0 50% / 100% 100% no-repeat; }
-input { border: 0; border-radius: 0; width: 100%; min-height: 48px; padding: 0; color: var(--ink); font: inherit; background: var(--line) 0 100% / 100% 6px no-repeat; outline-offset: 4px; }
-input::placeholder { color: var(--faint); opacity: 1; }
+.n.on { color: var(--ink); background: var(--under) 50% calc(100% - 6px) / 22px 2px no-repeat; }
+.n.wide.on { background-size: calc(100% - 12px) 2px; }
+.ln { display: block; flex: none; height: 2px; background: var(--fire); }
+input { border: 1px solid var(--rule-2); border-radius: 0; width: 100%; min-height: 44px; padding: 0 10px; color: var(--ink); font: inherit; background: none; outline: none; }
+input:focus { border-color: var(--fire); }
+input::placeholder { color: var(--quiet); opacity: 1; }
 
 /* what a thing is, on the hover */
 [data-tip] { position: relative; }
@@ -53,11 +51,12 @@ header [data-tip]::after, .dn[data-tip]::after { bottom: auto !important; top: c
 .rt[data-tip]::after { left: 0 !important; transform: none !important; }
 
 main, .side { min-width: 0; }
-.page { padding: 26px var(--pad) 56px; }
+.page { max-width: var(--wide); margin: 0 auto; padding: 30px var(--pad) 64px; }
+.z1 .num { font-family: label, roman, rest; color: var(--quiet); }
 .two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
 @media (max-width: 860px) {
   :root { --pad: 16px; }
-  .page { padding-top: 10px; padding-bottom: 32px; }
+  .page { padding-top: 14px; padding-bottom: 32px; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) { .ln { transition: width .2s; } }

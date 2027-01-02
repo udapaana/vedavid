@@ -1,0 +1,35 @@
+/* made by scripts/fonts.py */
+@font-face { font-family: devanagari; src: url(/fonts/devanagari.woff2?a58a2a93) format('woff2'); font-display: swap; }
+@font-face { font-family: roman; src: url(/fonts/roman.woff2?700899fa) format('woff2'); font-display: swap; }
+@font-face { font-family: telugu; src: url(/fonts/telugu.woff2?b0395830) format('woff2'); font-display: swap; }
+/* English, small beside the Sanskrit */
+@font-face { font-family: label; src: url(/fonts/label.woff2?76d02062) format('woff2'); font-display: swap; size-adjust: 78%; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserif.woff2?e10e7822) format('woff2'); font-display: swap; unicode-range: U+12E, U+130, U+140, U+144, U+148, U+15E-15F, U+17C, U+1C1, U+1F5, U+219, U+21B, U+271, U+2BB-2BD, U+2C7-2C9, U+2D8-2D9, U+2E1, U+2E3, U+30E, U+394-395, U+39F, U+3A3, U+3A9, U+3AD-3AF, U+3B1-3B2, U+3B4-3B5, U+3B7-3BD, U+3BF-3C6, U+3CD, U+3D5, U+413-415, U+41A, U+41F, U+430, U+433, U+437, U+43B-43E, U+442, U+44C, U+44F, U+1D27, U+1D40, U+1D4C, U+1D4E, U+1D9F, U+1E07, U+1E23, U+1E31, U+1E39, U+1E3F, U+1E55, U+1EA1, U+1EAF, U+1F00, U+1F10, U+1F18, U+1F30, U+1F70, U+1F72, U+1F74, U+1FBF, U+1FC7, U+2010-2012, U+2015-2016, U+2025, U+2027, U+2040, U+2051, U+2058, U+205C-205D, U+207A, U+2081-2082, U+2084, U+2086-2087, U+20A3, U+20AD, U+20B6, U+20BE, U+20F0, U+25CC, U+2E0E, U+2E13, U+2E17, U+2E2B, U+2E2E, U+2E34, U+2E38, U+FB06; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoseriftamil.woff2?caab8d87) format('woff2'); font-display: swap; unicode-range: U+B82, U+B85, U+B89, U+B95, U+BA8, U+BAF, U+BB2, U+BBE-BBF, U+BD7, U+BE6-BEF, U+BF2; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifgujarati.woff2?96904c93) format('woff2'); font-display: swap; unicode-range: U+A85, U+A8F, U+A95-A97, U+A9A-A9C, U+AA4, U+AA6-AA8, U+AAA, U+AAC, U+AAE-AB0, U+AB5-AB6, U+AB8-AB9, U+ABD-ABF, U+AC1-AC3, U+AC7-AC8, U+ACB, U+ACD, U+AD0, U+AE6-AEF; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifbengali.woff2?87861e2c) format('woff2'); font-display: swap; unicode-range: U+983, U+985-986, U+98F, U+995-996, U+999, U+99F, U+9A4, U+9A6-9A8, U+9AA, U+9AC-9B0, U+9B2, U+9B6, U+9B8-9B9, U+9BC, U+9BE-9C2, U+9CB, U+9CD, U+9F2, U+9FA; }
+@font-face { font-family: rest; src: url(/fonts/rest-tirotelugu.woff2?4d5b2a7e) format('woff2'); font-display: swap; unicode-range: U+C01-C03, U+C05-C0C, U+C0E-C10, U+C12-C28, U+C2A-C39, U+C3C-C44, U+C46-C48, U+C4A-C4D, U+C60, U+C62, U+C66-C6F; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifkannada.woff2?9975f872) format('woff2'); font-display: swap; unicode-range: U+CA4, U+CDD; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifmalayalam.woff2?85e3f816) format('woff2'); font-display: swap; unicode-range: U+D24, U+D3E; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifgurmukhi.woff2?c1480f87) format('woff2'); font-display: swap; unicode-range: U+A2C, U+A30; }
+@font-face { font-family: rest; src: url(/fonts/rest-notonaskharabic.woff2?0727c433) format('woff2'); font-display: swap; unicode-range: U+627-62A, U+62C-62F, U+631, U+633-635, U+639, U+641-648, U+64A, U+6A9, U+6CC, U+221A; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosansmath.woff2?f0e021b3) format('woff2'); font-display: swap; unicode-range: U+2190, U+2192-2193, U+2197, U+2202, U+221D, U+2225, U+2227, U+224D, U+229B, U+22A2-22A3, U+22C0, U+22EF, U+2312, U+2577, U+25BC, U+25CB, U+25CF, U+2605, U+2666, U+2713, U+1D50A, U+1D514, U+1D524, U+1D56E, U+1D571-1D572, U+1D57B, U+1D57E, U+1D7C8, U+1D7D7; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosanssymbols2.woff2?07c0922a) format('woff2'); font-display: swap; unicode-range: U+261B, U+265A, U+2733, U+273B, U+2740, U+2748, U+274A-274B, U+2766, U+1F56E; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosanssymbols.woff2?fae7565d) format('woff2'); font-display: swap; unicode-range: U+263F; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifsc.woff2?4cf6b30d) format('woff2'); font-display: swap; unicode-range: U+2503, U+3002, U+3044, U+304F, U+3057-3058, U+3067, U+306B, U+4ECB, U+50C7, U+5180, U+5350, U+559C, U+5609, U+5668, U+591A, U+5B73, U+5B7D, U+5B9A, U+5BB6, U+5BE5, U+5C9B, U+5F39, U+60B2, U+60F3, U+63A3, U+64D8, U+6655, U+6691, U+66A8, U+68A6, U+729F, U+7572, U+7640, U+7740, U+77A5, U+77D7, U+7B79, U+7BA1, U+7C1F, U+7D2B, U+7E41, U+7E44, U+7E6B, U+7F9E, U+8087, U+83DC, U+84C4, U+852C, U+857E, U+8981, U+8B66, U+8B6C, U+8F88, U+91CD, U+91CF, U+996D, U+9E6D, U+9ED9, U+FF1A, U+FF65; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifarmenian.woff2?7b91233e) format('woff2'); font-display: swap; unicode-range: U+559-55A, U+565, U+576; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifhebrew.woff2?b01b88c2) format('woff2'); font-display: swap; unicode-range: U+5D9, U+5DC, U+5DF; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifsinhala.woff2?a030406d) format('woff2'); font-display: swap; unicode-range: U+DAD, U+DAF, U+DB1, U+DB8, U+DBD, U+DC3, U+DD2; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifthai.woff2?f3c8c434) format('woff2'); font-display: swap; unicode-range: U+E08, U+E22, U+E40; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoseriflao.woff2?341cd1f9) format('woff2'); font-display: swap; unicode-range: U+E8D, U+E9C; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifethiopic.woff2?77cf559b) format('woff2'); font-display: swap; unicode-range: U+130D; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifkhmer.woff2?e88f8db3) format('woff2'); font-display: swap; unicode-range: U+178A, U+1793, U+1796, U+17D6; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifmyanmar.woff2?23793925) format('woff2'); font-display: swap; unicode-range: U+1000, U+1002, U+1007, U+102C, U+1038, U+104A; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoseriforiya.woff2?0be69a7e) format('woff2'); font-display: swap; unicode-range: U+B15, U+B25, U+B6A; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoseriftibetan.woff2?a628742d) format('woff2'); font-display: swap; unicode-range: U+F0B, U+F24, U+F53; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosanscherokee.woff2?bb6b9c9b) format('woff2'); font-display: swap; unicode-range: U+13CB; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosansmeeteimayek.woff2?80f94599) format('woff2'); font-display: swap; unicode-range: U+ABF0; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoemoji.woff2?7275f6ca) format('woff2'); font-display: swap; unicode-range: U+1F642; }
+@font-face { font-family: rest; src: url(/fonts/rest-notosanscanadianaboriginal.woff2?93ba594c) format('woff2'); font-display: swap; unicode-range: U+1400; }
+@font-face { font-family: rest; src: url(/fonts/rest-notoserifgrantha.woff2?aa800e78) format('woff2'); font-display: swap; unicode-range: U+11370; }
+@font-face { font-family: rest; src: url(/fonts/rest-notomusic.woff2?d451acfb) format('woff2'); font-display: swap; unicode-range: U+1D21B; }
